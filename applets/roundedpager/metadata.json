@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Custom"
+            }
+        ],
+        "Category": "Windows and Tasks",
+        "Description": "Switch between virtual desktops with rounded corners",
+        "Icon": "user-desktop",
+        "License": "GPL-2.0+",
+        "Name": "Rounded Pager"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
