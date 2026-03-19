@@ -81,10 +81,9 @@ The desktop `Rectangle` uses `clip: true` so window rectangles that extend to th
 ### Auto-Match Logic
 
 When `desktopCornerRadius` is -1 (default):
-1. Read `Size` from `~/.config/kwinrc` section `[Round-Corners]`
-2. Scale proportionally to pager dimensions with a `* 3` multiplier (pure proportional scaling makes the radius invisible at pager scale)
-3. Clamp to minimum 2px
-4. If `[Round-Corners]` section or `Size` key doesn't exist, fall back to 4px
+1. `PagerModel.themeCornerRadius` reads `Size` from `~/.config/kwinrc` section `[Round-Corners]` (defaults to 10 if key not found)
+2. QML scales it: `themeCornerRadius * widthScaleFactor * 3`, clamped to minimum 2px
+3. The `* 3` multiplier is empirically tuned — pure proportional scaling (e.g., 12px on a 1920px screen → ~0.75px on a 120px pager) produces an invisible radius. The multiplier ensures the rounding is visible at pager scale while staying proportional to the theme value. May need adjustment if pager sizing behavior changes significantly.
 
 ### Config UI Additions
 
