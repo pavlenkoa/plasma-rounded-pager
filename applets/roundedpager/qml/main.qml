@@ -73,12 +73,34 @@ PlasmoidItem {
 
     readonly property int effectiveWindowRadius: Plasmoid.configuration.windowCornerRadius
 
-    readonly property color desktopActiveColor: colorWithAlpha(Kirigami.Theme.highlightColor, 0.25)
-    readonly property color desktopActiveBorderColor: colorWithAlpha(Kirigami.Theme.highlightColor, 0.6)
-    readonly property color desktopHoverColor: colorWithAlpha(Kirigami.Theme.highlightColor, 0.15)
-    readonly property color desktopHoverBorderColor: colorWithAlpha(Kirigami.Theme.highlightColor, 0.4)
-    readonly property color desktopNormalColor: colorWithAlpha(Kirigami.Theme.backgroundColor, 0.15)
-    readonly property color desktopNormalBorderColor: colorWithAlpha(Kirigami.Theme.textColor, 0.15)
+    // 0 = Filled, 1 = Outlined
+    readonly property bool outlinedStyle: Plasmoid.configuration.desktopStyle === 1
+
+    // Filled style matches the stock SVG look: no borders, just fills with opacity
+    // Outlined style: transparent fill, visible border
+    // Stock SVG uses: normal=0.1, hover=0.4, active=0.6 opacity on highlight/gray
+
+    // Active: clearly highlighted
+    readonly property color desktopActiveColor: outlinedStyle
+        ? "transparent"
+        : colorWithAlpha(Kirigami.Theme.highlightColor, 0.6)
+    readonly property color desktopActiveBorderColor: outlinedStyle
+        ? colorWithAlpha(Kirigami.Theme.highlightColor, 0.8)
+        : "transparent"
+    // Hover: moderate highlight
+    readonly property color desktopHoverColor: outlinedStyle
+        ? "transparent"
+        : colorWithAlpha(Kirigami.Theme.highlightColor, 0.4)
+    readonly property color desktopHoverBorderColor: outlinedStyle
+        ? colorWithAlpha(Kirigami.Theme.highlightColor, 0.5)
+        : "transparent"
+    // Normal: very faint, just defines the shape
+    readonly property color desktopNormalColor: outlinedStyle
+        ? "transparent"
+        : colorWithAlpha(Kirigami.Theme.textColor, 0.1)
+    readonly property color desktopNormalBorderColor: outlinedStyle
+        ? colorWithAlpha(Kirigami.Theme.textColor, 0.2)
+        : "transparent"
 
     function sanitize(input: string): string {
         // Based on QQuickStyledTextPrivate::parseEntity
@@ -413,7 +435,7 @@ PlasmoidItem {
                     id: hoverFrame
                     z: 2
                     color: root.desktopHoverColor
-                    border.width: 1
+                    border.width: root.outlinedStyle ? 1 : 0
                     border.color: root.desktopHoverBorderColor
                     opacity: desktop.state === "hover" ? 1 : 0
                 }
@@ -421,7 +443,7 @@ PlasmoidItem {
                     id: activeFrame
                     z: 3
                     color: root.desktopActiveColor
-                    border.width: 1
+                    border.width: root.outlinedStyle ? 1 : 0
                     border.color: root.desktopActiveBorderColor
                     opacity: desktop.state === "active" ? 1 : 0
                 }
@@ -429,7 +451,7 @@ PlasmoidItem {
                     id: normalFrame
                     z: 4
                     color: root.desktopNormalColor
-                    border.width: 1
+                    border.width: root.outlinedStyle ? 1 : 0
                     border.color: root.desktopNormalBorderColor
                     opacity: desktop.state === "normal" ? 1 : 0
                 }

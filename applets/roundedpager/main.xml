@@ -48,6 +48,14 @@
         </choices>
         <default>0</default>
     </entry>
+    <entry name="desktopStyle" type="Enum">
+        <label>Visual style for desktop frames.</label>
+        <choices>
+            <choice name="Filled"/>
+            <choice name="Outlined"/>
+        </choices>
+        <default>0</default>
+    </entry>
     <entry name="desktopCornerRadius" type="Int">
         <label>Corner radius for desktop frames. -1 means auto-match from Plasma theme.</label>
         <default>-1</default>

@@ -24,6 +24,7 @@ KCM.SimpleKCM {
     property alias cfg_showOnlyCurrentScreen: showOnlyCurrentScreen.checked
     property alias cfg_wrapPage: wrapPage.checked
 
+    property alias cfg_desktopStyle: desktopStyleCombo.currentIndex
     property int cfg_desktopCornerRadius
     property alias cfg_windowCornerRadius: windowCornerRadiusSlider.value
     property alias cfg_desktopSpacing: desktopSpacingSlider.value
@@ -65,9 +66,14 @@ KCM.SimpleKCM {
             Kirigami.FormData.isSection: true
         }
 
+        QQC2.ComboBox {
+            id: desktopStyleCombo
+            Kirigami.FormData.label: i18nc("@title:group prefix for style section", "Style:")
+            model: [i18nc("@item:inlistbox desktop style", "Filled"), i18nc("@item:inlistbox desktop style", "Outlined")]
+        }
+
         QQC2.CheckBox {
             id: autoRadiusCheckbox
-            Kirigami.FormData.label: i18nc("@title:group prefix for style section", "Style:")
             text: i18nc("@option:check", "Auto corner radius from theme")
             checked: root.cfg_desktopCornerRadius === -1
             onToggled: {
